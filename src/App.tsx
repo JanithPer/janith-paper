@@ -284,13 +284,6 @@ export default function App() {
             </p>
           </div>
 
-          {/* Doodle: Black Cursor (Right Side) */}
-          <div className="absolute top-[105px] -right-[50px] pointer-events-none float-animation hidden sm:block">
-            <svg viewBox="0 0 24 24" className="w-[30px] h-[30px] text-black" fill="currentColor" stroke="black" strokeWidth="1.5">
-              {/* Hand-drawn cursor pointer */}
-              <path d="M 2 2 L 19 9 L 12 11 L 17 19 L 13 21 L 8 13 L 2 17 Z" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </div>
 
         </section>
 

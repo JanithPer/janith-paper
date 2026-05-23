@@ -241,3 +241,13 @@
     left: 12px;
   }
 }
+
+/* --- Custom Hand-Drawn Sketchy Cursor --- */
+html, body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='1.5'><path d='M 2 2 L 19 9 L 12 11 L 17 19 L 13 21 L 8 13 L 2 17 Z' stroke-linecap='round' stroke-linejoin='round' /></svg>") 3 3, auto !important;
+}
+
+/* For hoverable / interactive elements, use the same hand-drawn sketchy pointing hand style */
+a, button, [role="button"], .cursor-pointer, input[type="submit"], input[type="button"], select, textarea, svg {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 28 28' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M 10 14 V 4 C 10 2, 12 2, 12 4 V 14' /><path d='M 12 10 Q 15 8 15 11 V 15' /><path d='M 15 11 Q 18 9 18 12 V 16' /><path d='M 18 12 Q 21 10 21 13 V 18 C 21 23, 19 26, 15 26 H 12 C 8 26, 6 22, 6 18 V 16' /><path d='M 6 18 Q 8 17 10 14' /></svg>") 13 5, pointer !important;
+}
