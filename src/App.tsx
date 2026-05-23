@@ -121,50 +121,23 @@ export default function App() {
         <header className="flex flex-col sm:flex-row items-center gap-6 mb-10 mt-4 pl-4 sm:pl-10 relative z-10">
           
           {/* Hand-drawn Profile Frame */}
-          <div className="avatar-frame-container relative group cursor-pointer">
-            <svg viewBox="0 0 120 120" className="w-[110px] h-[110px]" fill="none" stroke="black" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+          <div className="avatar-frame-container relative group cursor-pointer w-[110px] h-[110px]">
+            {/* The Image inside the frame, styled to sit slightly offset to fit perfectly inside the sketched frame */}
+            <img 
+              src="/doodle-image-me.png" 
+              alt="Janith Perera" 
+              className="absolute inset-0 w-[94px] h-[94px] m-auto object-cover rounded-[8px]" 
+              style={{
+                // Subtle organic hand-drawn clip-path
+                clipPath: 'polygon(6% 8%, 93% 5%, 95% 91%, 4% 94%)'
+              }}
+            />
+
+            {/* Sketched Frame on top of the image */}
+            <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full pointer-events-none" fill="none" stroke="black" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
               {/* Double sketched outline for organic hand-drawn feel */}
               <path d="M 12 15 Q 60 8 108 15 Q 112 60 108 108 Q 60 112 12 108 Q 8 60 12 15 Z" />
               <path d="M 14 12 Q 60 11 106 12 Q 110 60 106 106 Q 60 110 14 106 Q 10 60 14 12 Z" strokeWidth="1.2" opacity="0.7" />
-
-              {/* Head outline */}
-              <path d="M 40 48 Q 38 78 60 78 Q 82 78 80 48" />
-              
-              {/* Hair */}
-              <path d="M 41 42 Q 43 28 50 30 Q 56 22 62 26 Q 70 23 76 28 Q 79 26 81 42" strokeWidth="2" />
-              <path d="M 45 36 L 47 28 M 53 32 L 56 24 M 64 30 L 66 22 M 72 32 L 75 25 M 78 37 L 81 29" strokeWidth="1.5" />
-
-              {/* Ears */}
-              <path d="M 40 50 Q 34 52 38 58" />
-              <path d="M 80 50 Q 86 52 82 58" />
-
-              {/* Glasses */}
-              <path d="M 46 48 Q 46 38 56 38 Q 62 38 62 48 Q 62 54 56 54 Q 46 54 46 48 Z" strokeWidth="2" />
-              <path d="M 66 48 Q 66 38 76 38 Q 82 38 82 48 Q 82 54 76 54 Q 66 54 66 48 Z" strokeWidth="2" />
-              <path d="M 62 46 H 66" strokeWidth="2" />
-              <path d="M 46 46 H 40" />
-              <path d="M 82 46 H 86" />
-
-              {/* Eyes */}
-              <circle cx="54" cy="46" r="1.5" fill="black" />
-              <circle cx="74" cy="46" r="1.5" fill="black" />
-
-              {/* Nose */}
-              <path d="M 63 47 Q 65 58 59 58" strokeWidth="2" />
-
-              {/* Mustache */}
-              <path d="M 52 64 Q 63 62 74 64" strokeWidth="3" />
-
-              {/* Beard (scribbly hand-drawn pattern) */}
-              <path d="M 39 55 Q 36 78 44 86 Q 52 94 63 94 Q 74 94 82 86 Q 90 78 87 55 Q 83 74 76 82 Q 70 88 63 88 Q 56 88 50 82 Q 43 74 39 55 Z" />
-              {/* Beard scribbles */}
-              <path d="M 46 72 Q 44 80 52 84 M 50 80 Q 56 86 64 85 M 60 84 Q 68 85 74 81 M 70 78 Q 78 80 78 72 M 55 86 Q 63 91 70 86" strokeWidth="1.2" opacity="0.8" />
-
-              {/* Neck & Shoulders */}
-              <path d="M 52 89 V 98 M 74 89 V 98" />
-              <path d="M 45 101 Q 30 106 20 115" />
-              <path d="M 81 101 Q 96 106 106 115" />
-              <path d="M 52 98 Q 63 103 74 98" />
             </svg>
 
             {/* Sri Lankan Flag (Wavy, waves on hover) */}
