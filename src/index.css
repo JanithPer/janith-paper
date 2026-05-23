@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@layer base {
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Architects Daughter', cursive;
+    background-color: #efefef;
+    overflow-x: hidden;
+  }
+}

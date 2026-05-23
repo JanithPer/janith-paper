@@ -1,184 +1,243 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
+/* --- Fonts Integration --- */
+.font-sketch {
+  font-family: 'Cabin Sketch', cursive;
 }
 
-.hero {
+.font-handwritten {
+  font-family: 'Architects Daughter', 'Schoolbell', 'Patrick Hand', 'Caveat', cursive;
+}
+
+/* --- Desk Workspace Container --- */
+.desk-container {
+  background-color: #e5e5e5;
+  background-image: 
+    radial-gradient(#d5d5d5 15%, transparent 16%),
+    radial-gradient(#d5d5d5 15%, transparent 16%);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  min-height: 100vh;
   position: relative;
+}
 
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
+/* --- Ruled Notebook Paper Sheet --- */
+.notebook-page {
+  /* Repeating blue line horizontal ruled paper background */
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 27px,
+    #bfe3f9 27px,
+    #bfe3f9 28px
+  );
+  background-size: 100% 28px;
+  background-attachment: local;
+  
+  /* Initial desktop paper tilt */
+  transform: rotate(-2.3deg);
+  transform-origin: center center;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
 
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
+/* On hover, slightly straighten the page for readability and tactile feel */
+.notebook-page:hover {
+  transform: rotate(-0.8deg) translateY(-2px);
+}
 
-  .framework,
-  .vite {
-    position: absolute;
-  }
+/* --- Hole Punches --- */
+.hole-punch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  position: absolute;
+  left: 18px;
+  transform: translateY(-50%);
+  z-index: 5;
+  
+  /* Real hole look: shows the desk background with realistic inner shadows */
+  background-color: #e5e5e5;
+  background-image: 
+    radial-gradient(#d5d5d5 15%, transparent 16%),
+    radial-gradient(#d5d5d5 15%, transparent 16%);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  box-shadow: 
+    inset 2px 3px 5px rgba(0, 0, 0, 0.3),
+    inset -1px -1px 2px rgba(255, 255, 255, 0.8),
+    0px 1px 1px rgba(255, 255, 255, 0.9);
+}
 
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
+@media (min-width: 640px) {
+  .hole-punch {
+    width: 32px;
+    height: 32px;
+    left: 28px;
   }
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
+/* --- Pink Margin Line --- */
+.red-margin {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 55px;
+  width: 2px;
+  background-color: #f17b8d;
+  opacity: 0.75;
+  border-right: 1px solid #f8a8b5;
+  z-index: 2;
+}
 
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
+@media (min-width: 640px) {
+  .red-margin {
+    left: 85px;
   }
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
-}
-
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
-}
-
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
-}
-
-.ticks {
+/* --- Custom Sketched Hand Drawn Buttons --- */
+.hand-drawn-btn {
+  /* Sketched irregular borders using border-radius trick */
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  border: 3px solid #1a1a1a;
+  background-color: #e8e8e8;
+  box-shadow: 3px 4px 0px #1a1a1a;
   position: relative;
-  width: 100%;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  
+  /* Prevent horizontal text shifting */
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
+/* Button hover effects */
+.hand-drawn-btn:hover {
+  background-color: #f2f2f2;
+  transform: translate(-1px, -2px) scale(1.01) !important;
+  box-shadow: 5px 7px 0px #1a1a1a;
+  animation: hover-wobble 0.5s ease-in-out infinite alternate;
+}
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+.hand-drawn-btn:active {
+  transform: translate(2px, 3px) scale(0.99) !important;
+  box-shadow: 1px 1px 0px #1a1a1a;
+}
+
+/* Hover wobble keyframes for sketched wiggle */
+@keyframes hover-wobble {
+  0% { transform: rotate(-0.5deg) translate(-1px, -1px); }
+  50% { transform: rotate(0.5deg) translate(0px, -2px); }
+  100% { transform: rotate(-0.5deg) translate(1px, -1px); }
+}
+
+/* --- Doodles & Micro-animations --- */
+
+/* Taiwan flag wave */
+@keyframes wave {
+  0%, 100% { transform: rotate(15deg) skewY(0deg); }
+  33% { transform: rotate(18deg) skewY(-2deg) translateY(-1px); }
+  66% { transform: rotate(12deg) skewY(2deg) translateY(1px); }
+}
+
+.animate-wave {
+  animation: wave 1.8s ease-in-out infinite;
+}
+
+/* Floating mouse cursor */
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(3px, -5px) rotate(3deg); }
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Steaming coffee mug */
+.steam-line {
+  animation: float-steam 2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.steam-2 {
+  animation-delay: 0.5s;
+}
+
+.steam-3 {
+  animation-delay: 1s;
+}
+
+@keyframes float-steam {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.3;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+  50% {
+    transform: translateY(-3px) scaleY(1.2);
+    opacity: 0.85;
+  }
+}
+
+/* Snail Click Pulse animation */
+@keyframes snail-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.18) rotate(15deg); color: #d05c6d; }
+}
+
+.snail-pulse {
+  animation: snail-pulse 0.6s ease-in-out;
+}
+
+/* Heartbeat note */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.animate-heartbeat {
+  display: inline-block;
+  animation: heartbeat 1.2s infinite ease-in-out;
+}
+
+/* Blocky Robot Dancing */
+.robot-dancing {
+  animation: robot-dance 0.8s infinite ease-in-out;
+}
+
+@keyframes robot-dance {
+  0%, 100% { transform: translateY(0) scaleY(1) rotate(0deg); }
+  25% { transform: translateY(-12px) scaleY(1.05) rotate(-5deg); }
+  50% { transform: translateY(-15px) scaleY(0.95) rotate(0deg); }
+  75% { transform: translateY(-8px) scaleY(1.05) rotate(5deg); }
+}
+
+/* Prevent highlight when double clicking doodles */
+.robot-doodle-container,
+.laptop-container,
+.kyra-avatar-container {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .notebook-page {
+    /* Straighten page on small screens to avoid clipping/horizontal scroll */
+    transform: rotate(-0.5deg);
+  }
+  .notebook-page:hover {
+    transform: rotate(0deg) translateY(-1px);
+  }
+}
+
+@media (max-width: 480px) {
+  .notebook-page {
+    transform: none !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+  }
+  .red-margin {
+    left: 45px;
+  }
+  .hole-punch {
+    left: 12px;
   }
 }
