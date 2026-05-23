@@ -244,12 +244,12 @@ export default function App() {
             <p className="font-handwritten text-[14px] font-bold text-black rotate-[-6deg] leading-snug select-none text-right">
               Third year <br />
               Software <br />
-              Engineering <br />
+              Engineering <span className="inline-block animate-heartbeat text-[15px]">💻</span> <br />
               student from <br />
               <span className="relative inline-block">
-                Sri Lanka.
+                Sri Lanka. <span className="inline-block animate-heartbeat text-red-500">❤️</span>
                 {/* Custom Hand-drawn Arrow physically connected to the text and pointing to the avatar */}
-                <svg viewBox="0 0 60 60" className="absolute -top-10 -right-12 w-[55px] h-[55px] text-black overflow-visible" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 60 60" className="absolute -top-10 -right-16 w-[55px] h-[55px] text-black overflow-visible" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M 5 45 Q 22 35 38 15" />
                   <path d="M 26 16 L 40 13 L 38 27" strokeWidth="2.2" />
                 </svg>
@@ -315,6 +315,10 @@ export default function App() {
                 Designed by
               </span>
               
+              <span className="font-handwritten text-lg font-bold text-neutral-900 tracking-wide select-none pl-1 pr-1">
+                Janith.
+              </span>
+
               {/* Janith Avatar Smile Icon */}
               <div className="kyra-avatar-container relative group cursor-pointer hover:rotate-12 transition-transform duration-200">
                 <svg viewBox="0 0 32 32" className="w-[30px] h-[30px] text-black" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -327,10 +331,6 @@ export default function App() {
                   <path d="M 12 19 Q 16 23 20 19" strokeWidth="1.8" />
                 </svg>
               </div>
-
-              <span className="font-handwritten text-lg font-bold text-neutral-900 tracking-wide select-none pl-1">
-                Janith.
-              </span>
             </div>
 
           </div>
