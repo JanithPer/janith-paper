@@ -3,101 +3,78 @@ import './App.css'
 
 export default function App() {
   const [robotActive, setRobotActive] = useState(false);
-  const [coffeeFilled, setCoffeeFilled] = useState(false);
-  const [snailClicked, setSnailClicked] = useState(false);
   const [laptopSmiles, setLaptopSmiles] = useState(false);
 
   // Link directories as defined in the drawing
   const links = [
     {
-      title: 'hey@kevin.tw',
-      href: 'mailto:hey@kevin.tw',
+      title: 'janithper9@gmail.com',
+      href: 'mailto:janithper9@gmail.com',
       icon: (
         <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          {/* Main Envelope Body */}
           <path d="M 4 10 Q 16 8 28 10 Q 29 18 28 26 Q 16 28 4 26 Q 3 18 4 10 Z" />
-          {/* Envelope Flap (open/closed sketchy blend) */}
           <path d="M 4 10 L 16 18 L 28 10" />
-          {/* Seams */}
           <path d="M 4 26 L 12 18" />
           <path d="M 28 26 L 20 18" />
-          {/* Letter Peeking Out slightly */}
           <path d="M 9 10 L 9 6 Q 16 5 23 6 L 23 10" strokeWidth="1.5" />
           <path d="M 12 8 H 20" strokeWidth="1.5" />
         </svg>
       )
     },
     {
-      title: 'progressier.com',
-      href: 'https://progressier.com',
-      icon: (
-        <svg viewBox="0 0 32 32" className={`link-icon w-8 h-8 ${snailClicked ? 'snail-pulse' : ''}`} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" onClick={(e) => { e.preventDefault(); setSnailClicked(!snailClicked); }}>
-          {/* Snail shell / fortune cookie shell shape */}
-          <path d="M 6 16 C 6 8, 14 5, 22 7 C 27 9, 28 15, 26 20 C 23 25, 15 27, 9 24 C 6 22, 6 19, 6 16 Z" />
-          {/* Snail body or cookie fold */}
-          <path d="M 9 20 C 13 14, 19 14, 23 20" />
-          {/* Snail swirl */}
-          <path d="M 12 16 C 14 12, 18 12, 19 16 C 18 19, 14 19, 13 16 C 14 14, 16 14, 17 16" strokeWidth="1.8" />
-        </svg>
-      )
-    },
-    {
-      title: 'coronavirus.app',
-      href: 'https://coronavirus.app',
+      title: 'my portfolio :)',
+      href: 'https://janith-perera.pages.dev/',
       icon: (
         <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          {/* Concentric Swirl */}
-          <path d="M 16 16 C 18 16, 18 14, 16 14 C 13 14, 13 18, 16 18 C 20 18, 20 12, 16 12 C 10 12, 10 20, 16 20 C 23 20, 23 10, 16 10 C 8 10, 8 22, 16 22 C 25 22, 25 8, 16 8" />
-        </svg>
-      )
-    },
-    {
-      title: 'buy me a coffee',
-      href: 'https://www.buymeacoffee.com',
-      icon: (
-        <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" onClick={(e) => { e.preventDefault(); setCoffeeFilled(!coffeeFilled); }}>
-          {/* Mug Outline */}
-          <path d="M 8 12 L 24 12 L 22 24 C 21 26, 11 26, 10 24 Z" fill={coffeeFilled ? '#8B5A2B' : 'none'} className="transition-colors duration-500" />
-          {/* Handle */}
-          <path d="M 24 14 C 28 14, 28 20, 24 22" />
-          {/* Saucer */}
-          <path d="M 6 25 Q 16 28 26 25" />
-          {/* Steam rising */}
-          <path d="M 11 9 Q 13 6 11 3" className="steam-line steam-1" />
-          <path d="M 16 9 Q 18 5 16 2" className="steam-line steam-2" />
-          <path d="M 21 9 Q 23 6 21 3" className="steam-line steam-3" />
-        </svg>
-      )
-    },
-    {
-      title: 'read me on medium',
-      href: 'https://medium.com',
-      icon: (
-        <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          {/* Open Book Pages */}
-          <path d="M 16 26 C 12 24, 7 24, 4 25 L 4 10 C 7 9, 12 9, 16 11 Z" />
-          <path d="M 16 26 C 20 24, 25 24, 28 25 L 28 10 C 25 9, 20 9, 16 11 Z" />
-          {/* Binding */}
-          <path d="M 16 11 L 16 26" />
-          {/* Text scribbles */}
-          <path d="M 7 13 H 13 M 6 16 H 13 M 7 19 H 11 M 6 22 H 12" strokeWidth="1.5" />
-          <path d="M 19 13 H 25 M 19 16 H 26 M 19 19 H 23 M 19 22 H 25" strokeWidth="1.5" />
+          <path d="M 4 10 L 4 26 L 28 26 L 28 10 Z" />
+          <path d="M 4 10 L 12 10 L 14 6 L 22 6 L 24 10 L 28 10" />
+          <path d="M 9 14 L 23 14" strokeWidth="1.5" />
+          <path d="M 9 18 L 20 18" strokeWidth="1.5" />
+          <path d="M 9 22 L 17 22" strokeWidth="1.5" />
         </svg>
       )
     },
     {
       title: 'follow me on linkedin',
-      href: 'https://linkedin.com',
+      href: 'https://www.linkedin.com/in/janithperera04',
       icon: (
         <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          {/* Box outline */}
           <path d="M 5 5 Q 16 3 27 5 Q 29 16 27 27 Q 16 29 5 27 Q 3 16 5 5 Z" />
-          {/* Sketchy "i" */}
           <path d="M 11 13 V 22" />
           <circle cx="11" cy="9" r="1.5" fill="currentColor" />
-          {/* Sketchy "n" */}
           <path d="M 16 13 V 22" />
           <path d="M 16 16 Q 19 13 21 16 V 22" />
+        </svg>
+      )
+    },
+    {
+      title: 'follow me on github',
+      href: 'https://github.com/JanithPer',
+      icon: (
+        <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M 16 4 C 9 4, 4 9, 4 16 C 4 22, 8 27, 13 29 C 14 29, 14 28, 14 27 L 14 24 C 10 25, 9 23, 9 23 C 8 21, 7 20, 7 20 C 6 19, 6 18, 6 18 C 6 17, 7 17, 7 17 C 8 17, 9 18, 9 18 C 11 20, 13 19, 14 19 C 14 18, 15 18, 15 17 C 12 17, 10 16, 10 13 C 10 12, 11 11, 11 10 C 11 10, 10 8, 11 7 C 13 7, 14 8, 15 9 C 16 9, 17 9, 18 9 C 19 8, 20 7, 22 7 C 23 8, 22 10, 22 10 C 22 11, 23 12, 23 13 C 23 16, 21 17, 18 17 C 18 18, 19 18, 19 19 L 19 27 C 19 28, 19 29, 20 29 C 25 27, 28 22, 28 16 C 28 9, 23 4, 16 4 Z" />
+        </svg>
+      )
+    },
+    {
+      title: 'follow me on x',
+      href: 'https://x.com/thejanithperera',
+      icon: (
+        <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M 6 6 L 26 26" />
+          <path d="M 26 6 L 6 26" />
+        </svg>
+      )
+    },
+    {
+      title: 'work with me',
+      href: '#',
+      icon: (
+        <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M 6 12 H 26 V 26 H 6 Z" />
+          <path d="M 12 12 V 8 H 20 V 12" />
+          <circle cx="16" cy="18" r="2" />
+          <path d="M 16 16 V 14" />
         </svg>
       )
     }
