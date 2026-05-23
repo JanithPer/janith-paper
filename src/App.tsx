@@ -4,6 +4,7 @@ import './App.css'
 export default function App() {
   const [robotActive, setRobotActive] = useState(false);
   const [laptopSmiles, setLaptopSmiles] = useState(false);
+  const [workModalOpen, setWorkModalOpen] = useState(false);
 
   // Link directories as defined in the drawing
   const links = [
@@ -69,6 +70,7 @@ export default function App() {
     {
       title: 'work with me',
       href: '#',
+      modal: true,
       icon: (
         <svg viewBox="0 0 32 32" className="link-icon w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M 6 12 H 26 V 26 H 6 Z" />
@@ -200,8 +202,9 @@ export default function App() {
             <a 
               key={idx}
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={link.modal ? undefined : "_blank"}
+              rel={link.modal ? undefined : "noopener noreferrer"}
+              onClick={link.modal ? (e) => { e.preventDefault(); setWorkModalOpen(true); } : undefined}
               className="hand-drawn-btn relative flex items-center justify-start gap-4 px-5 py-3 border-[2.5px] border-black rounded-[4px] bg-[#e5e5e5] text-lg sm:text-xl font-handwritten font-bold text-neutral-800 transition-all duration-200 outline-none select-none shadow-[2px_3px_0px_#000]"
               style={{
                 // Subtle random rotations to enhance hand-drawn feel
@@ -315,6 +318,84 @@ export default function App() {
         </footer>
 
       </main>
+
+      {/* --- Work With Me Modal --- */}
+      {workModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8 bg-black/40"
+          onClick={() => setWorkModalOpen(false)}
+        >
+          <div
+            className="notebook-page w-full max-w-[500px] bg-white relative px-8 sm:px-12 pt-10 pb-12 rounded-[4px] shadow-[0_15px_40px_rgba(0,0,0,0.25),_0_5px_15px_rgba(0,0,0,0.12),_0_0_0_1px_rgba(0,0,0,0.04)] select-none"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Hole Punches */}
+            <div className="hole-punch top-[8%]"></div>
+            <div className="hole-punch top-[50%]"></div>
+            <div className="hole-punch top-[92%]"></div>
+
+            {/* Red Margin Line */}
+            <div className="red-margin"></div>
+
+            {/* Close Button */}
+            <button
+              onClick={() => setWorkModalOpen(false)}
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 w-8 h-8 flex items-center justify-center border-[2.5px] border-black rounded-[4px] bg-[#e5e5e5] text-black hover:bg-neutral-300 transition-colors duration-200 shadow-[1px_2px_0px_#000]"
+            >
+              <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M 3 3 L 13 13" />
+                <path d="M 13 3 L 3 13" />
+              </svg>
+            </button>
+
+            {/* Modal Content */}
+            <div className="pl-4 sm:pl-10 pr-2">
+              {/* Title */}
+              <div className="flex items-center gap-3 mb-6 mt-4">
+                <svg viewBox="0 0 32 32" className="w-8 h-8 flex-shrink-0 text-black" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M 6 12 H 26 V 26 H 6 Z" />
+                  <path d="M 12 12 V 8 H 20 V 12" />
+                  <circle cx="16" cy="18" r="2" />
+                  <path d="M 16 16 V 14" />
+                </svg>
+                <h2 className="text-2xl sm:text-3xl font-bold font-sketch uppercase text-neutral-900 tracking-wide">
+                  Work with me
+                </h2>
+              </div>
+
+              {/* Body */}
+              <div className="space-y-4 font-handwritten text-base sm:text-lg text-neutral-800 leading-relaxed">
+                <p>
+                  I'm always open to interesting projects, collaborations, and new opportunities.
+                </p>
+                <p>
+                  Whether you need a software engineer, a creative problem solver, or just want to say hi — feel free to reach out!
+                </p>
+
+                {/* Contact Card */}
+                <div className="mt-6 p-4 border-[2.5px] border-dashed border-black rounded-[4px] bg-[#f5f5f5]">
+                  <p className="font-bold text-sm sm:text-base mb-2">
+                    📬 Drop me a message:
+                  </p>
+                  <a
+                    href="mailto:janithper9@gmail.com"
+                    className="text-base sm:text-lg font-bold text-black underline underline-offset-4 decoration-2 decoration-dotted hover:text-neutral-600 transition-colors"
+                  >
+                    janithper9@gmail.com
+                  </a>
+                </div>
+
+                {/* Doodle decoration */}
+                <div className="flex justify-center mt-4 opacity-60">
+                  <svg viewBox="0 0 80 20" className="w-40 h-6 text-black" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                    <path d="M 5 10 Q 15 2 25 10 Q 35 18 45 10 Q 55 2 65 10 Q 75 18 80 10" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   )
