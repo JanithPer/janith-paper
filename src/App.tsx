@@ -241,7 +241,7 @@ export default function App() {
           {/* Doodle: Bio Intro Note and Connected Arrow (Left Side) */}
           <div className="absolute top-[0px] -left-[190px] hidden lg:block w-[180px] pointer-events-auto">
             {/* Note text */}
-            <p className="font-handwritten text-[14px] font-bold text-black rotate-[-6deg] leading-snug select-none text-right">
+            <p className="font-handwritten text-[14px] font-bold text-black rotate-[-6deg] leading-snug select-none text-center">
               Third year <br />
               Software <br />
               Engineering <span className="inline-block animate-heartbeat text-[15px]">💻</span> <br />
