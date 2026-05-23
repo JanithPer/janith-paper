@@ -167,16 +167,34 @@ export default function App() {
               <path d="M 52 98 Q 63 103 74 98" />
             </svg>
 
-            {/* Taiwan Flag (Wavy, waves on hover) */}
+            {/* Sri Lankan Flag (Wavy, waves on hover) */}
             <div className="absolute -top-1 -right-2 transform rotate-[15deg] group-hover:animate-wave origin-bottom-left transition-all duration-300">
-              <svg viewBox="0 0 24 16" className="w-[28px] h-[19px] shadow-[1px_2px_4px_rgba(0,0,0,0.15)] bg-white p-[1px] border border-black rounded-[1px]">
-                {/* Red BG */}
-                <rect x="0" y="0" width="24" height="16" fill="#FE2C3C" />
-                {/* Blue Canton */}
-                <rect x="0" y="0" width="12" height="8" fill="#002C9C" />
-                {/* White Sun */}
-                <circle cx="6" cy="4" r="1.6" fill="white" />
-                <path d="M 6 1.8 L 6 6.2 M 3.8 4 H 8.2 M 4.4 2.4 L 7.6 5.6 M 4.4 5.6 L 7.6 2.4 M 5.2 2.1 L 6.8 5.9 M 5.2 5.9 L 6.8 2.1 M 4.1 3.2 H 7.9 M 4.1 4.8 H 7.9" stroke="white" strokeWidth="0.5" />
+              <svg viewBox="0 0 30 18" className="w-[30px] h-[18px] shadow-[1px_2px_4px_rgba(0,0,0,0.15)] bg-white p-[1px] border border-black rounded-[1px]">
+                {/* Yellow background base */}
+                <rect x="0" y="0" width="30" height="18" fill="#FFD200" />
+                {/* Left Green Stripe */}
+                <rect x="1.5" y="1.5" width="3" height="15" fill="#006400" />
+                {/* Left Orange Stripe */}
+                <rect x="4.5" y="1.5" width="3" height="15" fill="#FF7F00" />
+                {/* Maroon/Crimson Rectangle */}
+                <rect x="9" y="1.5" width="19.5" height="15" fill="#800020" />
+                {/* Bo Leaves (Simplified four gold dots in the corners) */}
+                <circle cx="10.5" cy="3" r="0.6" fill="#FFD200" />
+                <circle cx="27" cy="3" r="0.6" fill="#FFD200" />
+                <circle cx="10.5" cy="15" r="0.6" fill="#FFD200" />
+                <circle cx="27" cy="15" r="0.6" fill="#FFD200" />
+                {/* Stylized Gold Lion holding a sword (Hand-drawn style) */}
+                <rect x="15" y="8" width="6" height="3" rx="0.5" fill="#FFD200" />
+                <circle cx="20.5" cy="7.5" r="1.2" fill="#FFD200" />
+                <path d="M 15 8 Q 12 5 13 4" stroke="#FFD200" strokeWidth="0.6" fill="none" />
+                {/* Legs */}
+                <line x1="16" y1="11" x2="16" y2="13" stroke="#FFD200" strokeWidth="0.6" />
+                <line x1="17.5" y1="11" x2="17.5" y2="13" stroke="#FFD200" strokeWidth="0.6" />
+                <line x1="19" y1="11" x2="19" y2="13" stroke="#FFD200" strokeWidth="0.6" />
+                <line x1="20" y1="11" x2="20" y2="13" stroke="#FFD200" strokeWidth="0.6" />
+                {/* Sword */}
+                <line x1="21.5" y1="7.5" x2="21.5" y2="4.5" stroke="#FFD200" strokeWidth="0.6" />
+                <line x1="20.5" y1="5.5" x2="22.5" y2="5.5" stroke="#FFD200" strokeWidth="0.6" />
               </svg>
             </div>
           </div>
@@ -184,7 +202,7 @@ export default function App() {
           {/* Heading Name & Laptop Doodle */}
           <div className="flex items-center gap-5 sm:gap-8 flex-wrap justify-center sm:justify-start">
             <h1 className="text-4xl sm:text-5xl font-bold tracking-wide font-sketch uppercase text-neutral-900 select-none">
-              Kevin <br className="hidden sm:block" /> Basset
+              Janith <br className="hidden sm:block" /> Perera
             </h1>
 
             {/* Smiley Laptop Doodle */}
@@ -247,20 +265,23 @@ export default function App() {
             </a>
           ))}
 
-          {/* Doodle: Why does it look like a snail? Arrow and Note (Left Side) */}
-          <div className="absolute top-[48px] -left-[140px] hidden lg:block w-[140px] pointer-events-auto">
+          {/* Doodle: Bio Intro Note and Connected Arrow (Left Side) */}
+          <div className="absolute top-[0px] -left-[190px] hidden lg:block w-[180px] pointer-events-auto">
             {/* Note text */}
-            <p className="font-handwritten text-[13px] font-bold text-black rotate-[-8deg] leading-tight select-none">
-              why does IT <br /> look like A <br />
-              <span className="flex items-center gap-1 group cursor-pointer hover:text-red-500 transition-colors" onClick={() => setSnailClicked(!snailClicked)}>
-                SNAIL <span className="text-red-500 animate-heartbeat">❤️</span>
+            <p className="font-handwritten text-[14px] font-bold text-black rotate-[-6deg] leading-snug select-none text-right">
+              Third year <br />
+              Software <br />
+              Engineering <br />
+              student from <br />
+              <span className="relative inline-block">
+                Sri Lanka.
+                {/* Custom Hand-drawn Arrow physically connected to the text and pointing to the avatar */}
+                <svg viewBox="0 0 60 60" className="absolute -top-10 -right-12 w-[55px] h-[55px] text-black overflow-visible" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M 5 45 Q 22 35 38 15" />
+                  <path d="M 26 16 L 40 13 L 38 27" strokeWidth="2.2" />
+                </svg>
               </span>
             </p>
-            {/* Hand-drawn Arrow pointing to the snail button */}
-            <svg viewBox="0 0 80 50" className="w-[70px] h-[45px] mt-1 ml-6 text-black" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M 12 12 Q 45 5 58 24" />
-              <path d="M 48 20 L 59 25 L 56 14" strokeWidth="2.2" />
-            </svg>
           </div>
 
           {/* Doodle: Black Cursor (Right Side) */}
@@ -319,44 +340,20 @@ export default function App() {
             </span>
           </div>
 
-          {/* Kyra signature with hand-drawn arrows */}
+          {/* Janith signature */}
           <div className="kyra-signature flex items-end gap-6 relative select-none">
             
-            {/* Arrows pointing down to Kyra */}
-            <div className="absolute bottom-[44px] right-[10px] w-[140px] pointer-events-none hidden sm:block">
-              {/* "That's me" note and arrow */}
-              <span className="absolute -top-[14px] left-[15px] font-handwritten text-[13px] font-bold text-black rotate-[-3deg] select-none">
-                ThAt's me
-              </span>
-              <svg viewBox="0 0 50 40" className="absolute top-[2px] left-[35px] w-[35px] h-[30px] text-black" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M 10 2 Q 22 18 10 32" />
-                <path d="M 4 23 L 9 33 L 18 28" strokeWidth="2.5" />
-              </svg>
-
-              {/* "I'm 6" note and arrow */}
-              <span className="absolute -top-[16px] right-[24px] font-handwritten text-[14px] font-bold text-black rotate-[5deg] select-none">
-                I'm 6
-              </span>
-              <svg viewBox="0 0 50 40" className="absolute top-[2px] right-[20px] w-[35px] h-[30px] text-black" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M 35 2 Q 18 16 12 30" />
-                <path d="M 19 28 L 10 31 L 11 20" strokeWidth="2.5" />
-              </svg>
-            </div>
-
             {/* Signature & Smiley Face Container */}
             <div className="flex items-center gap-2 pr-2">
               <span className="font-handwritten text-sm font-bold text-neutral-800 tracking-wide select-none">
-                design by
+                Designed by
               </span>
               
-              {/* Kyra Avatar Smile Icon */}
+              {/* Janith Avatar Smile Icon */}
               <div className="kyra-avatar-container relative group cursor-pointer hover:rotate-12 transition-transform duration-200">
                 <svg viewBox="0 0 32 32" className="w-[30px] h-[30px] text-black" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  {/* Hair / Head Circle */}
+                  {/* Head Circle */}
                   <path d="M 16 6 C 10 6, 6 10, 6 16 C 6 22, 10 26, 16 26 C 22 26, 26 22, 26 16 C 26 10, 22 6, 16 6 Z" />
-                  {/* Pig tails */}
-                  <path d="M 6 12 Q 1 10 3 16" />
-                  <path d="M 26 12 Q 31 10 29 16" />
                   {/* Eyes */}
                   <circle cx="12" cy="14" r="1.2" fill="black" />
                   <circle cx="20" cy="14" r="1.2" fill="black" />
@@ -366,7 +363,7 @@ export default function App() {
               </div>
 
               <span className="font-handwritten text-lg font-bold text-neutral-900 tracking-wide select-none pl-1">
-                Kyra
+                Janith.
               </span>
             </div>
 
