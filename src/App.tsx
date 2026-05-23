@@ -214,7 +214,7 @@ export default function App() {
               <div className="icon-wrapper flex-shrink-0 text-black">
                 {link.icon}
               </div>
-              <span className="btn-text select-all">{link.title}</span>
+              <span className={`btn-text ${!link.modal ? 'select-all' : ''}`}>{link.title}</span>
             </a>
           ))}
 
