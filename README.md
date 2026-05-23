@@ -2,6 +2,8 @@
 
 A personal link-in-bio page for Janith Perera, built with a hand-drawn notebook aesthetic. Features interactive doodles, a Sri Lankan flag, and a "Work with Me" modal.
 
+**Live demo: [janith-paper.pages.dev](https://janith-paper.pages.dev/)**
+
 Built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS 4**.
 
 ![Janith Perera Link-in-Bio Page](public/screencapture-janith-paper.png)
